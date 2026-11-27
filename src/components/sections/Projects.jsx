@@ -10,8 +10,8 @@ export default function Projects() {
       id="projects"
       className={`py-28 relative border-t ${
         isDarkMode
-          ? 'bg-zinc-950/60 border-zinc-900'
-          : 'bg-zinc-100/60 border-zinc-200'
+          ? 'bg-graphite border-cloud/10'
+          : 'bg-cloud border-graphite/10'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -19,12 +19,12 @@ export default function Projects() {
         <div className="text-center mb-16">
           <h2
             className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 ${
-              isDarkMode ? 'text-white' : 'text-[#0f3b57]'
+              isDarkMode ? 'text-cloud' : 'text-graphite'
             }`}
           >
             Featured Projects
           </h2>
-          <div className="w-12 h-1 bg-gradient-to-r from-sky-500 to-cyan-400 mx-auto rounded-full"></div>
+          <div className="w-12 h-1 bg-orange mx-auto rounded-full"></div>
         </div>
 
         {/* Projects Grid */}

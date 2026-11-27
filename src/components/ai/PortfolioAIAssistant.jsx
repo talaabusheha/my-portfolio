@@ -249,7 +249,7 @@ export default function PortfolioAIAssistant() {
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sky-400 underline hover:text-sky-300 font-semibold"
+              className="text-orange underline hover:opacity-80 font-semibold"
             >
               {title}
             </a>
@@ -275,13 +275,13 @@ export default function PortfolioAIAssistant() {
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Ask Tala's AI Assistant"
-            className="group relative flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-gradient-to-r from-sky-600 via-sky-500 to-blue-600 text-white font-semibold shadow-[0_8px_30px_rgba(2,132,199,0.4)] hover:shadow-[0_12px_40px_rgba(2,132,199,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 border border-sky-400/40"
+            className="group relative flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-orange text-graphite font-bold shadow-lg hover:opacity-90 hover:scale-105 active:scale-95 transition-all duration-300 border border-graphite/10"
           >
             <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-400"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-graphite opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-graphite"></span>
             </span>
-            <Sparkles className="w-5 h-5 animate-pulse text-yellow-300" />
+            <Sparkles className="w-5 h-5 text-graphite" />
             <span className="text-sm tracking-wide hidden sm:inline font-bold">Ask about Tala</span>
           </button>
         )}
@@ -292,29 +292,31 @@ export default function PortfolioAIAssistant() {
         <div
           className={`fixed bottom-6 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[440px] h-[600px] max-h-[85vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden backdrop-blur-2xl transition-all duration-300 animate-in fade-in slide-in-from-bottom-6 ${
             isDarkMode
-              ? 'bg-zinc-950/95 border-zinc-800 text-zinc-100 shadow-black/80'
-              : 'bg-white/95 border-zinc-200 text-zinc-900 shadow-zinc-400/30'
+              ? 'bg-graphite/95 border-cloud/15 text-cloud shadow-black/80'
+              : 'bg-cloud/95 border-graphite/15 text-graphite shadow-graphite/10'
           }`}
         >
           {/* Header */}
           <div
             className={`px-5 py-4 border-b flex items-center justify-between ${
-              isDarkMode ? 'bg-zinc-900/60 border-zinc-800/80' : 'bg-zinc-50 border-zinc-200'
+              isDarkMode ? 'bg-graphite border-cloud/10' : 'bg-cloud border-graphite/10'
             }`}
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-500/30">
+              <div className="w-9 h-9 rounded-xl bg-orange flex items-center justify-center text-graphite shadow-md">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="font-bold text-sm">Ask about Tala</h3>
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span className="w-2 h-2 rounded-full bg-orange animate-pulse"></span>
                 </div>
-                <p className={`text-[11px] flex items-center gap-1 ${isDarkMode ? 'text-sky-400' : 'text-sky-600'} font-medium`}>
+                <p className={`text-[11px] flex items-center gap-1 ${isDarkMode ? 'text-cloud/70' : 'text-graphite/70'} font-medium`}>
                   <span>AI Portfolio Assistant</span>
                   <span>•</span>
-                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-sky-500/10 text-[10px] font-semibold border border-sky-500/20">
+                  <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
+                    isDarkMode ? 'bg-cloud/[0.08] text-cloud border-cloud/10' : 'bg-graphite/[0.07] text-graphite border-graphite/10'
+                  }`}>
                     RAG Powered ⚡
                   </span>
                 </p>
@@ -327,8 +329,8 @@ export default function PortfolioAIAssistant() {
                 title="Reset conversation"
                 className={`p-2 rounded-xl transition-colors ${
                   isDarkMode
-                    ? 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
-                    : 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-200'
+                    ? 'text-cloud/60 hover:text-cloud hover:bg-cloud/10'
+                    : 'text-graphite/60 hover:text-graphite hover:bg-graphite/10'
                 }`}
               >
                 <RefreshCw className="w-4 h-4" />
@@ -337,8 +339,8 @@ export default function PortfolioAIAssistant() {
                 onClick={() => setIsOpen(false)}
                 className={`p-2 rounded-xl transition-colors ${
                   isDarkMode
-                    ? 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
-                    : 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-200'
+                    ? 'text-cloud/60 hover:text-cloud hover:bg-cloud/10'
+                    : 'text-graphite/60 hover:text-graphite hover:bg-graphite/10'
                 }`}
                 aria-label="Close chat"
               >
@@ -350,7 +352,7 @@ export default function PortfolioAIAssistant() {
           {/* Quick Prompts Carousel */}
           <div
             className={`px-4 py-2.5 border-b overflow-x-auto no-scrollbar flex gap-2 ${
-              isDarkMode ? 'bg-zinc-900/30 border-zinc-800/60' : 'bg-zinc-100/50 border-zinc-200/80'
+              isDarkMode ? 'bg-graphite/40 border-cloud/10' : 'bg-cloud/40 border-graphite/10'
             }`}
           >
             {followUpChips.map((q, idx) => (
@@ -360,8 +362,8 @@ export default function PortfolioAIAssistant() {
                 disabled={isLoading}
                 className={`text-xs px-3 py-1.5 rounded-full border whitespace-nowrap font-medium transition-all duration-200 active:scale-95 flex-shrink-0 ${
                   isDarkMode
-                    ? 'bg-zinc-900/80 hover:bg-sky-600/20 border-zinc-800 hover:border-sky-500/50 text-zinc-300 hover:text-sky-300'
-                    : 'bg-white hover:bg-sky-50 border-zinc-200 hover:border-sky-300 text-zinc-700 hover:text-sky-600 shadow-xs'
+                    ? 'bg-cloud/[0.08] hover:bg-orange hover:text-graphite border-cloud/10 text-cloud'
+                    : 'bg-graphite/[0.07] hover:bg-orange hover:text-graphite border-graphite/10 text-graphite'
                 }`}
               >
                 {q.label}
@@ -377,7 +379,7 @@ export default function PortfolioAIAssistant() {
                 className={`flex gap-2.5 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {msg.sender === 'ai' && (
-                  <div className="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-lg bg-orange/15 border border-orange/30 text-orange flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Bot className="w-4 h-4" />
                   </div>
                 )}
@@ -385,19 +387,19 @@ export default function PortfolioAIAssistant() {
                 <div
                   className={`max-w-[88%] rounded-2xl px-4 py-3 text-xs leading-relaxed shadow-xs flex flex-col gap-2 ${
                     msg.sender === 'user'
-                      ? 'bg-gradient-to-r from-sky-600 to-blue-600 text-white rounded-br-none'
+                      ? 'bg-graphite text-cloud dark:bg-cloud dark:text-graphite rounded-br-none font-medium'
                       : isDarkMode
-                      ? 'bg-zinc-900/90 border border-zinc-800/80 text-zinc-200 rounded-bl-none'
-                      : 'bg-zinc-100 border border-zinc-200/80 text-zinc-800 rounded-bl-none'
+                      ? 'bg-graphite border border-cloud/10 text-cloud rounded-bl-none'
+                      : 'bg-cloud border border-graphite/10 text-graphite rounded-bl-none'
                   }`}
                 >
                   <div className="whitespace-pre-wrap">{formatText(msg.text)}</div>
 
                   {/* RAG Knowledge Citations / Sources */}
                   {msg.sources && msg.sources.length > 0 && !msg.isStreaming && (
-                    <div className="pt-2 border-t border-sky-500/15 flex flex-col gap-1.5 mt-1">
-                      <div className="flex items-center gap-1 text-[10px] font-semibold text-sky-500">
-                        <BookOpen className="w-3 h-3 text-sky-500" />
+                    <div className="pt-2 border-t border-orange/20 flex flex-col gap-1.5 mt-1">
+                      <div className="flex items-center gap-1 text-[10px] font-semibold text-orange">
+                        <BookOpen className="w-3 h-3 text-orange" />
                         <span>المصادر المسترجعة (RAG Knowledge):</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -416,8 +418,8 @@ export default function PortfolioAIAssistant() {
                             }}
                             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-medium transition-all ${
                               isDarkMode
-                                ? 'bg-zinc-800/80 hover:bg-zinc-700/80 text-zinc-300 hover:text-white border border-zinc-700/50'
-                                : 'bg-white hover:bg-slate-50 text-slate-700 hover:text-sky-600 border border-slate-200 shadow-xs'
+                                ? 'bg-cloud/[0.08] hover:bg-orange hover:text-graphite text-cloud border border-cloud/10'
+                                : 'bg-graphite/[0.07] hover:bg-orange hover:text-graphite text-graphite border border-graphite/10'
                             }`}
                           >
                             <span>{src.label}</span>
@@ -430,15 +432,15 @@ export default function PortfolioAIAssistant() {
 
                   {/* Interactive Action Triggers (Smooth Scroll / Links) */}
                   {msg.actions && msg.actions.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-1 border-t border-sky-500/15 mt-1">
+                    <div className="flex flex-wrap gap-2 pt-1 border-t border-orange/20 mt-1">
                       {msg.actions.map((act, aIdx) => (
                         <button
                           key={aIdx}
                           onClick={() => handleActionClick(act)}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all duration-200 hover:scale-105 active:scale-95 shadow-xs ${
                             isDarkMode
-                              ? 'bg-sky-600/20 hover:bg-sky-600/35 border border-sky-500/30 text-sky-300 hover:text-white'
-                              : 'bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700'
+                              ? 'bg-cloud/[0.08] hover:bg-orange hover:text-graphite border border-cloud/10 text-cloud'
+                              : 'bg-graphite/[0.07] hover:bg-orange hover:text-graphite border border-graphite/10 text-graphite'
                           }`}
                         >
                           {act.label}
@@ -454,7 +456,7 @@ export default function PortfolioAIAssistant() {
 
                   <div
                     className={`text-[9px] mt-0.5 text-right ${
-                      msg.sender === 'user' ? 'text-sky-200' : isDarkMode ? 'text-zinc-500' : 'text-zinc-400'
+                      msg.sender === 'user' ? (isDarkMode ? 'text-graphite/60' : 'text-cloud/60') : (isDarkMode ? 'text-cloud/50' : 'text-graphite/50')
                     }`}
                   >
                     {msg.time}
@@ -466,18 +468,18 @@ export default function PortfolioAIAssistant() {
             {/* Typing Indicator */}
             {isLoading && (
               <div className="flex gap-2.5 justify-start">
-                <div className="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-7 h-7 rounded-lg bg-orange/15 border border-orange/30 text-orange flex items-center justify-center flex-shrink-0 mt-0.5">
                   <Bot className="w-4 h-4" />
                 </div>
                 <div
                   className={`rounded-2xl rounded-bl-none px-4 py-3 text-xs border ${
-                    isDarkMode ? 'bg-zinc-900/90 border-zinc-800 text-zinc-400' : 'bg-zinc-100 border-zinc-200 text-zinc-600'
+                    isDarkMode ? 'bg-graphite border-cloud/10 text-cloud' : 'bg-cloud border-graphite/10 text-graphite'
                   }`}
                 >
                   <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-bounce"></span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-bounce [animation-delay:0.2s]"></span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-bounce [animation-delay:0.4s]"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange animate-bounce"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange animate-bounce [animation-delay:0.2s]"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange animate-bounce [animation-delay:0.4s]"></span>
                   </div>
                 </div>
               </div>
@@ -489,7 +491,7 @@ export default function PortfolioAIAssistant() {
           {/* Input Footer */}
           <div
             className={`p-3 border-t ${
-              isDarkMode ? 'bg-zinc-900/50 border-zinc-800/80' : 'bg-zinc-50 border-zinc-200'
+              isDarkMode ? 'bg-graphite border-cloud/10' : 'bg-cloud border-graphite/10'
             }`}
           >
             <div className="relative flex items-center gap-1.5">
@@ -500,12 +502,12 @@ export default function PortfolioAIAssistant() {
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder={isListening ? 'جارٍ الاستماع لصوتك...' : 'Ask about Tala or speak...'}
-                className={`w-full py-2.5 pl-4 pr-20 rounded-xl text-xs border transition-all focus:outline-none focus:ring-2 focus:ring-sky-500/50 ${
+                className={`w-full py-2.5 pl-4 pr-20 rounded-xl text-xs border transition-all focus:outline-none ${
                   isListening
-                    ? 'border-sky-500 ring-2 ring-sky-500/30'
+                    ? 'border-orange ring-2 ring-orange/30'
                     : isDarkMode
-                    ? 'bg-zinc-950 border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:border-sky-500'
-                    : 'bg-white border-zinc-300 text-zinc-900 placeholder:text-zinc-400 focus:border-sky-500 shadow-xs'
+                    ? 'bg-graphite border-cloud/15 text-cloud placeholder:text-cloud/40 focus:border-orange'
+                    : 'bg-cloud border-graphite/15 text-graphite placeholder:text-graphite/40 focus:border-orange shadow-xs'
                 }`}
               />
 
@@ -515,10 +517,10 @@ export default function PortfolioAIAssistant() {
                 onClick={toggleListening}
                 className={`absolute right-10 p-2 rounded-lg transition-all duration-200 ${
                   isListening
-                    ? 'bg-rose-500 text-white animate-pulse shadow-md shadow-rose-500/30'
+                    ? 'bg-orange text-graphite animate-pulse shadow-md'
                     : isDarkMode
-                    ? 'text-zinc-400 hover:text-sky-400 hover:bg-zinc-800'
-                    : 'text-zinc-500 hover:text-sky-600 hover:bg-zinc-100'
+                    ? 'text-cloud/60 hover:text-orange hover:bg-cloud/10'
+                    : 'text-graphite/60 hover:text-orange hover:bg-graphite/10'
                 }`}
                 title={isListening ? 'إيقاف التسجيل الصوتي' : 'تحدث بالصوت'}
                 aria-label="Voice input"
@@ -530,7 +532,7 @@ export default function PortfolioAIAssistant() {
               <button
                 onClick={() => handleSendMessage()}
                 disabled={!inputMessage.trim() || isLoading}
-                className="absolute right-1.5 p-2 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-40 disabled:hover:bg-sky-600 text-white transition-all duration-200 shadow-xs"
+                className="absolute right-1.5 p-2 rounded-lg bg-orange hover:opacity-90 disabled:opacity-40 text-graphite font-bold transition-all duration-200 shadow-xs"
                 aria-label="Send message"
               >
                 <Send className="w-3.5 h-3.5" />

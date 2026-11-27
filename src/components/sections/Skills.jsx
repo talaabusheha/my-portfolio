@@ -12,7 +12,7 @@ export default function Skills() {
     <section
       id="skills"
       className={`py-28 relative border-t ${
-        isDarkMode ? 'bg-zinc-950 border-zinc-900' : 'bg-zinc-50 border-zinc-200'
+        isDarkMode ? 'bg-graphite border-cloud/10' : 'bg-cloud border-graphite/10'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -20,15 +20,15 @@ export default function Skills() {
         <div className="text-center mb-16">
           <h2
             className={`text-4xl md:text-5xl font-black tracking-tight mb-4 ${
-              isDarkMode ? 'text-white' : 'text-[#0f3b57]'
+              isDarkMode ? 'text-cloud' : 'text-graphite'
             }`}
           >
             My Technical Arsenal
           </h2>
-          <div className="w-12 h-1 bg-gradient-to-r from-sky-500 to-cyan-400 mx-auto rounded-full mb-4"></div>
+          <div className="w-12 h-1 bg-orange mx-auto rounded-full mb-4"></div>
           <p
             className={`text-base md:text-lg max-w-2xl mx-auto leading-relaxed ${
-              isDarkMode ? 'text-zinc-400' : 'text-zinc-600'
+              isDarkMode ? 'text-cloud/70' : 'text-graphite/70'
             }`}
           >
             Two years of continuous learning, building, and shipping — here's the tech stack I work with daily.
@@ -41,18 +41,18 @@ export default function Skills() {
             <div
               key={idx}
               className={`p-7 rounded-3xl border transition-all duration-300 hover:-translate-y-1.5 ${
-                isDarkMode ? cat.hoverBorderDark : cat.hoverBorderLight
-              } ${
                 isDarkMode
-                  ? 'bg-zinc-900/50 border-zinc-800/80 shadow-lg hover:shadow-2xl hover:shadow-black/60'
-                  : 'bg-white border-zinc-200 shadow-sm hover:shadow-md'
+                  ? 'bg-graphite border-cloud/10 hover:border-cloud/25 shadow-xs'
+                  : 'bg-cloud border-graphite/10 hover:border-graphite/25 shadow-xs'
               }`}
             >
               {/* Card Top */}
               <div className="flex items-center gap-3.5 mb-6">
                 <div
                   className={`w-11 h-11 rounded-2xl border flex items-center justify-center ${
-                    isDarkMode ? cat.iconBgDark : cat.iconBgLight
+                    isDarkMode
+                      ? 'bg-cloud/[0.08] border-cloud/10 text-orange'
+                      : 'bg-graphite/[0.07] border-graphite/10 text-orange'
                   }`}
                 >
                   {cat.icon}
@@ -60,14 +60,14 @@ export default function Skills() {
                 <div>
                   <h3
                     className={`text-lg font-bold ${
-                      isDarkMode ? 'text-zinc-100' : 'text-zinc-900'
+                      isDarkMode ? 'text-cloud' : 'text-graphite'
                     }`}
                   >
                     {cat.title}
                   </h3>
                   <p
                     className={`text-xs font-semibold ${
-                      isDarkMode ? cat.countColorDark : cat.countColorLight
+                      isDarkMode ? 'text-cloud/70' : 'text-graphite/70'
                     }`}
                   >
                     {cat.count}
@@ -82,11 +82,11 @@ export default function Skills() {
                     key={sIdx}
                     className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-medium transition-all duration-200 hover:scale-105 ${
                       isDarkMode
-                        ? 'bg-zinc-800/60 border-zinc-700/60 text-zinc-200 hover:bg-zinc-800 hover:border-zinc-600'
-                        : 'bg-zinc-50 border-zinc-200 text-zinc-800 hover:bg-zinc-100 hover:border-zinc-300 shadow-sm'
+                        ? 'bg-cloud/[0.08] border-cloud/10 text-cloud hover:border-cloud/25'
+                        : 'bg-graphite/[0.07] border-graphite/10 text-graphite hover:border-graphite/25'
                     }`}
                   >
-                    <span>{skill.icon}</span>
+                    <span className="text-orange">{skill.icon}</span>
                     <span>{skill.name}</span>
                   </div>
                 ))}
@@ -98,13 +98,13 @@ export default function Skills() {
         {/* Bottom Full Tech Stack Marquee Container */}
         <div
           className={`p-6 md:p-8 rounded-3xl border overflow-hidden relative ${
-            isDarkMode ? 'bg-zinc-900/40 border-zinc-800/80' : 'bg-white border-zinc-200 shadow-sm'
+            isDarkMode ? 'bg-graphite border-cloud/10 shadow-xs' : 'bg-cloud border-graphite/10 shadow-xs'
           }`}
         >
           <div className="text-center mb-6">
             <span
               className={`text-xs font-bold uppercase tracking-widest ${
-                isDarkMode ? 'text-zinc-400' : 'text-zinc-500'
+                isDarkMode ? 'text-cloud/70' : 'text-graphite/70'
               }`}
             >
               Full Tech Stack
@@ -159,11 +159,11 @@ export default function Skills() {
                   key={index}
                   className={`tech-marquee-pill border ${
                     isDarkMode
-                      ? 'bg-zinc-950/80 border-zinc-800 text-zinc-300 hover:border-zinc-700 hover:text-white'
-                      : 'bg-zinc-50 border-zinc-200 text-zinc-700 hover:border-zinc-300 hover:text-zinc-900 shadow-sm'
+                      ? 'bg-cloud/[0.08] border-cloud/10 text-cloud hover:border-orange/60'
+                      : 'bg-graphite/[0.07] border-graphite/10 text-graphite hover:border-orange/60'
                   }`}
                 >
-                  <span>{item.icon}</span>
+                  <span className="text-orange">{item.icon}</span>
                   <span>{item.name}</span>
                 </div>
               ))}

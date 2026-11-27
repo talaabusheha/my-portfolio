@@ -13,8 +13,8 @@ export default function Portfolio() {
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-300 selection:bg-sky-500/20 selection:text-sky-500 ${
-        isDarkMode ? 'bg-[#09111e] text-slate-100' : 'bg-[#f8fafc] text-slate-900'
+      className={`min-h-screen transition-colors duration-300 selection:bg-orange/20 selection:text-graphite dark:selection:text-cloud ${
+        isDarkMode ? 'bg-graphite text-cloud' : 'bg-cloud text-graphite'
       }`}
     >
       <style>{`
@@ -27,16 +27,16 @@ export default function Portfolio() {
         }
 
         ::-webkit-scrollbar-track {
-          background: ${isDarkMode ? '#070d17' : '#f1f5f9'};
+          background: ${isDarkMode ? '#151618' : '#E8EAE6'};
         }
 
         ::-webkit-scrollbar-thumb {
-          background: ${isDarkMode ? '#1e293b' : '#cbd5e1'};
+          background: ${isDarkMode ? '#2C2D32' : '#D1D3CE'};
           border-radius: 9999px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-          background: ${isDarkMode ? '#334155' : '#94a3b8'};
+          background: ${isDarkMode ? '#3F4047' : '#B8BAB4'};
         }
       `}</style>
 

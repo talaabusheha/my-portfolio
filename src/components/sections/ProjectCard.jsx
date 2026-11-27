@@ -7,15 +7,15 @@ export default function ProjectCard({ image, title, badge, description, tags, li
     <div
       className={`group border rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between ${
         isDarkMode
-          ? 'bg-zinc-900/40 hover:bg-zinc-900/70 border-zinc-800/80 hover:border-zinc-700/80 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)]'
-          : 'bg-white hover:bg-zinc-50/80 border-zinc-200 hover:border-zinc-300 shadow-sm hover:shadow-md'
+          ? 'bg-graphite border-cloud/10 hover:border-cloud/25 shadow-xs'
+          : 'bg-cloud border-graphite/10 hover:border-graphite/25 shadow-xs'
       }`}
     >
       <div>
         {/* Project Thumbnail & Badge */}
         <div
           className={`w-full h-56 flex items-center justify-center overflow-hidden border-b relative ${
-            isDarkMode ? 'bg-zinc-950 border-zinc-800/60' : 'bg-zinc-100 border-zinc-200'
+            isDarkMode ? 'bg-graphite border-cloud/10' : 'bg-cloud border-graphite/10'
           }`}
         >
           <img
@@ -28,7 +28,7 @@ export default function ProjectCard({ image, title, badge, description, tags, li
             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
           />
           {badge && (
-            <div className="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-zinc-950/80 backdrop-blur-md border border-white/10 text-white text-[11px] font-semibold shadow-lg">
+            <div className="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-graphite/90 backdrop-blur-md border border-cloud/10 text-cloud text-[11px] font-semibold shadow-xs">
               {badge}
             </div>
           )}
@@ -39,15 +39,15 @@ export default function ProjectCard({ image, title, badge, description, tags, li
           <h3
             className={`text-xl font-bold transition-colors ${
               isDarkMode
-                ? 'text-zinc-100 group-hover:text-sky-400'
-                : 'text-[#0f3b57] group-hover:text-sky-600'
+                ? 'text-cloud group-hover:text-orange'
+                : 'text-graphite group-hover:text-orange'
             }`}
           >
             {title}
           </h3>
           <p
             className={`text-sm leading-relaxed ${
-              isDarkMode ? 'text-zinc-400' : 'text-slate-600'
+              isDarkMode ? 'text-cloud/80' : 'text-graphite/80'
             }`}
           >
             {description}
@@ -60,8 +60,8 @@ export default function ProjectCard({ image, title, badge, description, tags, li
                 key={tag}
                 className={`px-3 py-1 text-xs font-medium rounded-lg border ${
                   isDarkMode
-                    ? 'bg-sky-950/40 text-sky-300 border-sky-900/50'
-                    : 'bg-sky-50 text-sky-800 border-sky-100'
+                    ? 'bg-cloud/[0.08] text-cloud border-cloud/10'
+                    : 'bg-graphite/[0.07] text-graphite border-graphite/10'
                 }`}
               >
                 {tag}
@@ -80,12 +80,12 @@ export default function ProjectCard({ image, title, badge, description, tags, li
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-2 text-sm font-semibold group/link transition-all ${
               isDarkMode
-                ? 'text-sky-400 hover:text-sky-300'
-                : 'text-sky-600 hover:text-sky-700'
+                ? 'text-cloud/90 hover:text-orange'
+                : 'text-graphite/90 hover:text-orange'
             }`}
           >
             Open Project
-            <span className="group-hover/link:translate-x-1 transition-transform duration-200">
+            <span className="text-orange group-hover/link:translate-x-1 transition-transform duration-200">
               →
             </span>
           </a>
