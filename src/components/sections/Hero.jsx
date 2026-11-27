@@ -96,17 +96,6 @@ export default function Hero() {
           }
         }
 
-        @keyframes pulse-subtle {
-          0%, 100% {
-            opacity: 0.75;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 1;
-            transform: scale(1.02);
-          }
-        }
-
         @keyframes react-spin-slow {
           from {
             transform: rotate(0deg);
@@ -135,35 +124,7 @@ export default function Hero() {
         .animate-spin-slow {
           animation: react-spin-slow 22s linear infinite;
         }
-
-        .hero-rings-pulse {
-          animation: pulse-subtle 8s ease-in-out infinite;
-        }
       `}</style>
-
-      {/* ================= BACKGROUND CONCENTRIC RINGS ================= */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden z-0">
-        <div className="relative w-full h-full flex items-center justify-center hero-rings-pulse">
-          {/* Innermost Ring */}
-          <div
-            className={`absolute w-[560px] h-[280px] sm:w-[700px] sm:h-[340px] md:w-[820px] md:h-[400px] lg:w-[920px] lg:h-[440px] rounded-[100%] border transition-colors duration-500 ${
-              isDarkMode ? 'border-cloud/[0.06]' : 'border-graphite/[0.08]'
-            }`}
-          />
-          {/* Middle Ring */}
-          <div
-            className={`absolute w-[820px] h-[420px] sm:w-[1020px] sm:h-[500px] md:w-[1200px] md:h-[580px] lg:w-[1340px] lg:h-[640px] rounded-[100%] border transition-colors duration-500 ${
-              isDarkMode ? 'border-cloud/[0.04]' : 'border-graphite/[0.05]'
-            }`}
-          />
-          {/* Outermost Ring */}
-          <div
-            className={`absolute w-[1100px] h-[560px] sm:w-[1360px] sm:h-[680px] md:w-[1580px] md:h-[760px] lg:w-[1760px] lg:h-[840px] rounded-[100%] border transition-colors duration-500 ${
-              isDarkMode ? 'border-cloud/[0.03]' : 'border-graphite/[0.03]'
-            }`}
-          />
-        </div>
-      </div>
 
       {/* ================= FLOATING TECH ICONS ================= */}
       <div className="absolute inset-0 max-w-7xl mx-auto pointer-events-none z-20">
