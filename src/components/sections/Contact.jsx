@@ -138,13 +138,7 @@ export default function Contact() {
                 : 'bg-cloud border-graphite/10 hover:border-orange/40 hover:bg-graphite/[0.03]'
             }`}
           >
-            <span
-              className={`w-12 h-12 rounded-xl border flex items-center justify-center text-2xl group-hover:scale-105 transition-transform ${
-                isDarkMode
-                  ? 'bg-cloud/[0.08] border-cloud/10 text-cloud group-hover:text-orange'
-                  : 'bg-graphite/[0.07] border-graphite/10 text-graphite group-hover:text-orange'
-              }`}
-            >
+            <span className="w-12 h-12 rounded-xl bg-orange/15 border border-orange/30 text-orange flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
               <FaGithub />
             </span>
             <div className="text-left">
