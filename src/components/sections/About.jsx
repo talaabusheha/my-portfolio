@@ -31,10 +31,12 @@ export default function About() {
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Left Column - Profile / Tech Illustration */}
-          <div className="flex justify-center md:justify-start">
-            <div className="relative">
+          <div className="flex flex-col items-center md:items-start justify-center">
+            <div className="relative group">
+              {/* Subtle vivid orange glow on hover */}
+              <div className="absolute -bottom-2 -right-2 w-20 h-20 rounded-full bg-orange opacity-60 blur-md transition-all duration-500 group-hover:scale-125 -z-0" />
               <div
-                className={`w-64 h-64 md:w-80 md:h-80 rounded-3xl border p-4 shadow-xs overflow-hidden group transition-all duration-300 ${
+                className={`w-64 h-64 md:w-80 md:h-80 rounded-3xl border p-4 shadow-xs overflow-hidden transition-all duration-300 relative z-10 ${
                   isDarkMode
                     ? 'border-cloud/10 bg-graphite'
                     : 'border-graphite/10 bg-cloud'
@@ -50,6 +52,24 @@ export default function About() {
                   className="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
+            </div>
+            
+            {/* Visual Identity 60/30/10 Ratio Signature */}
+            <div className="mt-4 flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border text-[11px] font-mono transition-all backdrop-blur-md border-graphite/10 dark:border-cloud/10 bg-graphite/[0.04] dark:bg-cloud/[0.04]">
+              <span className="flex items-center gap-1 font-semibold text-graphite dark:text-cloud">
+                <span className="w-2 h-2 rounded-full bg-graphite dark:bg-cloud inline-block"></span>
+                60% Graphite
+              </span>
+              <span className="text-graphite/30 dark:text-cloud/30">•</span>
+              <span className="flex items-center gap-1 font-semibold text-graphite dark:text-cloud">
+                <span className="w-2 h-2 rounded-full bg-cloud border border-graphite/30 dark:bg-cloud inline-block"></span>
+                30% Cloud
+              </span>
+              <span className="text-graphite/30 dark:text-cloud/30">•</span>
+              <span className="flex items-center gap-1 font-bold text-orange">
+                <span className="w-2 h-2 rounded-full bg-orange inline-block"></span>
+                10% Orange
+              </span>
             </div>
           </div>
 

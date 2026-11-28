@@ -260,6 +260,20 @@ export default function Hero() {
 
       </div>
 
+      {/* ================= SUBTLE ENGINEERING GRID TEXTURE ================= */}
+      <div 
+        className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20 z-0"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, ${isDarkMode ? 'rgba(242, 244, 241, 0.08)' : 'rgba(28, 29, 32, 0.08)'} 1px, transparent 1px),
+            linear-gradient(to bottom, ${isDarkMode ? 'rgba(242, 244, 241, 0.08)' : 'rgba(28, 29, 32, 0.08)'} 1px, transparent 1px)
+          `,
+          backgroundSize: '40px 40px',
+          maskImage: 'radial-gradient(ellipse 70% 60% at 50% 50%, #000 60%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 50% 50%, #000 60%, transparent 100%)',
+        }}
+      />
+
       {/* ================= MAIN HERO CONTENT ================= */}
       <div className="max-w-4xl mx-auto px-6 text-center z-10 relative">
         <div className="space-y-6 md:space-y-7">
@@ -270,6 +284,15 @@ export default function Hero() {
               Tala Abusheha
             </span>
             <span className="text-graphite/30 dark:text-cloud/30 hidden sm:inline">•</span>
+            <div
+              className={`inline-flex items-center gap-1.5 px-3 py-1 border rounded-full text-xs font-semibold backdrop-blur-md transition-all ${
+                isDarkMode
+                  ? 'bg-cloud/[0.08] border-cloud/10 text-cloud'
+                  : 'bg-graphite/[0.07] border-graphite/10 text-graphite'
+              }`}
+            >
+              <span>New look<span className="text-orange font-bold">.</span> Same code.</span>
+            </div>
             <div
               className={`inline-flex items-center gap-1.5 px-3 py-1 border rounded-full text-xs font-semibold backdrop-blur-md transition-all ${
                 isDarkMode
@@ -334,9 +357,12 @@ export default function Hero() {
           </div>
 
           {/* Code Window Card matching the brand design */}
-          <div className="pt-2 max-w-sm sm:max-w-md mx-auto">
+          <div className="pt-2 max-w-sm sm:max-w-md mx-auto relative group">
+            {/* Vivid Orange Accent Circle from the Brand Poster */}
+            <div className="absolute -bottom-3 -right-3 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-orange opacity-80 blur-[2px] transition-transform duration-500 group-hover:scale-110 -z-0" />
+            
             <div
-              className="rounded-2xl border text-left p-4 sm:p-5 font-mono shadow-xs backdrop-blur-md transition-all duration-300 bg-graphite border-cloud/10 text-cloud"
+              className="rounded-2xl border text-left p-4 sm:p-5 font-mono shadow-xs backdrop-blur-md transition-all duration-300 bg-graphite border-cloud/10 text-cloud relative z-10"
             >
               <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-cloud/10 text-xs text-cloud/70">
                 <div className="flex items-center gap-1.5">
