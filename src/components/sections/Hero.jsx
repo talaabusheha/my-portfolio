@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { FaLinkedin, FaGithub } from 'react-icons/fa6';
 import { FileText } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
-import { SOCIAL_LINKS } from '../../data/portfolioData';
+import { SOCIAL_LINKS, logo } from '../../data/portfolioData';
 
 export default function Hero() {
   const { isDarkMode } = useTheme();
@@ -356,41 +356,55 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Code Window Card matching the brand design */}
-          <div className="pt-2 max-w-sm sm:max-w-md mx-auto relative group">
-            {/* Vivid Orange Accent Circle from the Brand Poster */}
-            <div className="absolute -bottom-3 -right-3 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-orange opacity-80 blur-[2px] transition-transform duration-500 group-hover:scale-110 -z-0" />
-            
-            <div
-              className="rounded-2xl border text-left p-4 sm:p-5 font-mono shadow-xs backdrop-blur-md transition-all duration-300 bg-graphite border-cloud/10 text-cloud relative z-10"
-            >
-              <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-cloud/10 text-xs text-cloud/70">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-orange"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-cloud"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-cloud/40"></span>
-                </div>
-                <span className="text-cloud/60 text-[11px]">tala.js</span>
+          {/* Official Avatar Illustration & Code Window Card matching Brand Poster */}
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-6 max-w-2xl mx-auto">
+            {/* The Approved Personal Illustration Avatar */}
+            <div className="relative group flex-shrink-0">
+              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl border p-2.5 shadow-md transition-all duration-300 hover:scale-105 bg-cloud border-graphite/10 dark:bg-graphite dark:border-cloud/10">
+                <img
+                  src={logo}
+                  alt="Tala Abusheha - React Front-End Developer"
+                  className="w-full h-full object-contain rounded-xl"
+                />
               </div>
-              <div className="text-xs sm:text-sm leading-relaxed space-y-0.5">
-                <div>
-                  <span className="text-orange font-bold">const</span>{' '}
-                  <span className="text-cloud font-semibold">tala</span> = {'{'}
+            </div>
+
+            {/* Code Window Card matching the brand design */}
+            <div className="w-full max-w-sm sm:max-w-md relative group">
+              {/* Vivid Orange Accent Circle from the Brand Poster */}
+              <div className="absolute -bottom-3 -right-3 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-orange opacity-80 blur-[2px] transition-transform duration-500 group-hover:scale-110 -z-0" />
+              
+              <div
+                className="rounded-2xl border text-left p-4 sm:p-5 font-mono shadow-xs backdrop-blur-md transition-all duration-300 bg-graphite border-cloud/10 text-cloud relative z-10"
+              >
+                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-cloud/10 text-xs text-cloud/70">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-orange"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-cloud"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-cloud/40"></span>
+                  </div>
+                  <span className="text-cloud/60 text-[11px]">tala.js</span>
                 </div>
-                <div className="pl-4">
-                  <span className="text-cloud/70">role:</span>{' '}
-                  <span className="text-cloud">'Front-End Dev'</span>,
+                <div className="text-xs sm:text-sm leading-relaxed space-y-0.5">
+                  <div>
+                    <span className="text-orange font-bold">const</span>{' '}
+                    <span className="text-cloud font-semibold">tala</span> = {'{'}
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-cloud/70">role:</span>{' '}
+                    <span className="text-cloud">'Front-End Dev'</span>,
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-cloud/70">stack:</span> [
+                    <span className="text-cloud">'React'</span>,{' '}
+                    <span className="text-cloud">'Supabase'</span>],
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-cloud/70">builds:</span>{' '}
+                    <span className="text-cloud">'real solutions'</span>,
+                  </div>
+                  <div>{'};'}</div>
                 </div>
-                <div className="pl-4">
-                  <span className="text-cloud/70">stack:</span> [
-                  <span className="text-cloud">'React'</span>,{' '}
-                  <span className="text-cloud">'Supabase'</span>],
-                </div>
-                <div className="pl-4">
-                  <span className="text-cloud/70">builds:</span>{' '}
-                  <span className="text-cloud">'real solutions'</span>,
-                </div>
-                <div>{'};'}</div>
               </div>
             </div>
           </div>
