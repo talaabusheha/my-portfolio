@@ -46,9 +46,9 @@ export const EXPERIENCES = [
   {
     role: 'Co-Mentor & Front-End Developer',
     company: 'TAQAT — CodeMap 3 Program',
-    period: 'Sep 2026 - Present',
+    period: 'Sep 2026 - Nov 2026',
     description:
-      'Co-Mentoring trainees in the CodeMap 3 program, conducting code reviews, and guiding web development workflows. Architected and developed a full-scale session-based Dynamic QR Attendance System with mentor dashboard and automated XLSX reporting.',
+      'Co-Mentored trainees in the CodeMap 3 program, conducted code reviews, and guided web development workflows. Architected and developed a full-scale session-based Dynamic QR Attendance System with mentor dashboard and automated XLSX reporting.',
     tags: ['CodeMap 3', 'React 19', 'Vite', 'Supabase', 'QR Generation', 'Mentorship'],
   },
   {
